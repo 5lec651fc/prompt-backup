@@ -1,0 +1,7 @@
+# prompt-backup configuration
+# Paths accept ~ and are expanded by the script.
+source_dir = "~/.config/prompts"
+backup_dir = "~/.local/share/prompt-backup"
+retention = 7
+timestamp_format = "%Y%m%d-%H%M%S"
+# Override with PROMPT_BACKUP_SOURCE, PROMPT_BACKUP_DEST, PROMPT_BACKUP_KEEP.
