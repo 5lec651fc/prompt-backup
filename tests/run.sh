@@ -57,4 +57,15 @@ newest="$(find "$tmp/backups" -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1
 [[ -f "$newest/c.txt" ]] || fail "environment source override was not used"
 pass "environment override"
 
+cat > "$tmp/bad.toml" <<EOF
+source_dir = "$tmp/prompts"
+backup_dir = "$tmp/backups"
+retention = 0
+timestamp_format = "%Y%m%d-%H%M%S"
+EOF
+if "$bin" --config "$tmp/bad.toml" >/dev/null 2>&1; then
+  fail "zero retention should fail"
+fi
+pass "rejects zero retention"
+
 printf 'all tests passed\n'
